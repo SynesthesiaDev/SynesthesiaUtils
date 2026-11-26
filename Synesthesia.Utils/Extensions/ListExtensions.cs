@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -56,14 +57,31 @@ namespace Synesthesia.Utils.Extensions
         public static string ToListString<T>(this ICollection<T> collection)
         {
             var builder = new StringBuilder();
-            builder.Append("[");
-            foreach (var (index, item) in collection.Index())
+            appendList(builder, collection);
+            return builder.ToString();
+        }
+
+        private static void appendList(StringBuilder builder, IEnumerable items)
+        {
+            builder.Append('[');
+            var first = true;
+
+            foreach (var item in items)
             {
-                builder.Append($"{item}");
-                if (index != collection.Count - 1) builder.Append(", ");
+                if (!first) builder.Append(", ");
+                first = false;
+
+                if (item is null)
+                    builder.Append("null");
+                else if (item is IEnumerable nested and not string)
+                    appendList(builder, nested);
+                else if (item is string s)
+                    builder.Append('"').Append(s).Append('"');
+                else
+                    builder.Append(item);
             }
 
-            return builder.Append("]").ToString();
+            builder.Append(']');
         }
     }
 }

@@ -117,6 +117,15 @@ public class ExtensionTests
     }
 
     [Test]
+    public void ToStringListNested()
+    {
+        var arr = new string[5];
+        var listOfArr = new List<string[]> { arr };
+
+        Console.WriteLine(listOfArr.ToListString());
+    }
+
+    [Test]
     public void Enumerable_LastOrNull_WhenSequenceHasValues_ReturnsLastValue()
     {
         var values = new[] { 1, 2, 3 };
