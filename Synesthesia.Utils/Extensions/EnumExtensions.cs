@@ -91,4 +91,20 @@ public static class EnumExtensions
 
         throw new ArgumentException($"Invalid enum type provided: {typeof(T)}.");
     }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool HasEitherFlag<T>(this T enumValue, params T[] flags) where T : unmanaged, Enum
+    {
+        foreach (var flag in flags)
+        {
+            if (enumValue.HasFlagFast(flag)) return true;
+        }
+
+        return false;
+    }
+
+    public static T Parse<T>(string value)
+    {
+        return (T) Enum.Parse(typeof(T), value, true);
+    }
 }

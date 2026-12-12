@@ -23,10 +23,12 @@ A small C# utility library used across my projects
     - Spans
     - Vectors
 - Event dispatching utilities
-- Atomic value wrappers
 - Fast and optimized object pooling utilities
 - Random number generation utilities
 - Limited-capacity collections
 - Nested map/value helpers
 - Runtime information helpers
 - Simple timing/profiling utilities
+- Java future-like `Task` extensions
+- Kotlin-like timespan extensions (`5.Seconds`)
+- Scheduler utilities

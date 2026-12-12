@@ -5,6 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Synesthesia.Utils.Extensions;
 
@@ -19,12 +21,12 @@ public static class StringExtensions
 
         public double ToDouble()
         {
-            return double.Parse(source);
+            return double.Parse(source, CultureInfo.InvariantCulture);
         }
 
         public float ToFloat()
         {
-            return float.Parse(source);
+            return float.Parse(source, CultureInfo.InvariantCulture);
         }
 
         public byte ToByte()
@@ -44,21 +46,21 @@ public static class StringExtensions
 
         public bool ToBoolean()
         {
-            return source.ToLower().Equals("true");
+            return source.ToLowerInvariant().Equals("true");
         }
 
         public string RemovePrefix(string prefix)
         {
             if (string.IsNullOrEmpty(prefix)) return source;
 
-            return source.StartsWith(prefix) ? source.Substring(prefix.Length) : source;
+            return source.StartsWith(prefix) ? source[prefix.Length..] : source;
         }
 
         public string RemoveSuffix(string suffix)
         {
             if (string.IsNullOrEmpty(source)) return source;
 
-            return source.EndsWith(suffix) ? source.Substring(0, source.Length - suffix.Length) : source;
+            return source.EndsWith(suffix) ? source[..^suffix.Length] : source;
         }
 
         public bool IsEmpty()
@@ -81,6 +83,21 @@ public static class StringExtensions
         public string CutIfTooLong(int maxLenght, bool threeDots = true)
         {
             return source.Length >= maxLenght ? $"{source.Substring(0, maxLenght)}" + (threeDots ? "..." : "") : source;
+        }
+
+        public string Sha256()
+        {
+            byte[] inputBytes = Encoding.UTF8.GetBytes(source);
+            byte[] hashBytes = SHA256.HashData(inputBytes);
+
+            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+        }
+
+        public bool IsValidUrl()
+        {
+            return source.StartsWith("https://", StringComparison.Ordinal)
+                   || source.StartsWith("http://", StringComparison.Ordinal)
+                   || source.StartsWith("mailto:", StringComparison.Ordinal);
         }
     }
 

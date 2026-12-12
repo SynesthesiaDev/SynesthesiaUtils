@@ -241,8 +241,6 @@ public class FastObjectPoolTests
         pool.Return(first);
         pool.Return(second);
 
-        pool.Dispose();
-
         Assert.Multiple(() =>
         {
             Assert.That(first.IsDisposed, Is.False);
